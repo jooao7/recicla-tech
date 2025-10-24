@@ -1,0 +1,41 @@
+// scss/_mixins.scss
+@import "variables"; // Importar variáveis aqui para usá-las nos mixins
+
+// Mixin Base para Botões/Links Estilizados como Botão
+@mixin btn-base($padding-y: 10px, $padding-x: 20px, $font-size: 16px) {
+  display: inline-flex; // Essencial para alinhamento de <a> e <button>
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: $padding-y $padding-x;
+  border-radius: 6px;
+  font-size: $font-size;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none; // Para links <a>
+
+  // Estilos padrão para botões com ícones brancos (geralmente verde)
+  img {
+    filter: brightness(0) invert(1);
+  }
+}
+
+// Mixins de Media Query (para simplificar o código responsivo)
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile-lg {
+  @media (max-width: $breakpoint-mobile-lg) {
+    @content;
+  }
+}
+
+@mixin mobile-sm {
+  @media (max-width: $breakpoint-mobile-sm) {
+    @content;
+  }
+}
