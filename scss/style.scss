@@ -11,16 +11,15 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   color: $titulo;
-
-  // --- AJUSTE PARA SCROLL HORIZONTAL ---
-  // Isso impede que qualquer elemento "vaze" da tela e crie
-  // o scroll para a direita no mobile.
+  width: 100%;
   overflow-x: hidden;
-  // Isso garante que palavras ou links muito longos quebrem
-  // a linha e não estourem o layout.
   overflow-wrap: break-word;
 }
 
@@ -64,7 +63,6 @@ body {
       }
     }
 
-    // USO DO MIXIN btn-base
     .btn-primary {
       @include btn-base;
       background: $verde-principal;
@@ -110,7 +108,6 @@ body {
       display: flex;
       gap: 16px;
 
-      // USO DO MIXIN btn-base nos botões
       button {
         @include btn-base(12px, 24px, 16px);
         border: none;
@@ -190,6 +187,7 @@ body {
 .how-works {
   padding: 80px 0;
   background: white;
+  overflow: hidden;
 
   h2 {
     font-size: 40px;
@@ -392,13 +390,11 @@ body {
       line-height: 1.5;
     }
 
-    // USO DO MIXIN btn-base no link .btn-product
     .btn-product {
       @include btn-base(10px, 20px, 14px);
       background: $verde-principal;
       color: white;
       width: 50%;
-
       text-decoration: none;
 
       &:hover {
@@ -412,6 +408,7 @@ body {
 .testimonials {
   padding: 80px 0;
   background: white;
+  overflow: hidden;
 
   h2 {
     font-size: 40px;
@@ -442,7 +439,6 @@ body {
     border: 1px solid transparent;
     border-left: 4px solid transparent;
 
-    // Melhoria: Estilo de Hover baseado na classe doador/adquirente
     &:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
@@ -542,7 +538,6 @@ body {
     gap: 16px;
     justify-content: center;
 
-    // USO DO MIXIN btn-base nos links
     a {
       @include btn-base(12px, 32px, 16px);
       border: none;
@@ -693,10 +688,9 @@ body {
 }
 
 // 11. MEDIA QUERIES (Usando Mixins para simplificar)
-// Refatorando Media Queries para usar os Mixins (melhor legibilidade)
-// Note que substituí as regras @media por @include tablet, @include mobile-lg, etc.
 
 @include tablet {
+  // <= 992px
   .container {
     padding: 0 20px;
   }
@@ -713,6 +707,15 @@ body {
 
   .how-grid {
     grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .how-card {
+    max-width: 580px;
+  }
+
+  .how-card.adquirentes {
+    display: none;
   }
 
   .products {
@@ -755,6 +758,15 @@ body {
 
   .testimonials-grid {
     grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .testimonial-card {
+    max-width: 580px;
+  }
+
+  .testimonial-card.adquirente {
+    display: none;
   }
 
   .footer .footer-grid {
@@ -811,8 +823,16 @@ body {
 }
 
 @include mobile-lg {
+  // <= 640px
   .container {
     padding: 0 18px;
+  }
+
+  .how-card {
+    max-width: 100%;
+  }
+  .testimonial-card {
+    max-width: 100%;
   }
 
   .header .nav {
@@ -1084,8 +1104,16 @@ body {
 }
 
 @include mobile-sm {
+  // <= 480px
   .container {
     padding: 0 16px;
+  }
+
+  .how-card {
+    max-width: 100%;
+  }
+  .testimonial-card {
+    max-width: 100%;
   }
 
   .header {

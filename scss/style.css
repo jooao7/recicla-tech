@@ -4,9 +4,14 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   color: #1f2937;
+  width: 100%;
   overflow-x: hidden;
   overflow-wrap: break-word;
 }
@@ -170,6 +175,7 @@ body {
 .how-works {
   padding: 80px 0;
   background: white;
+  overflow: hidden;
 }
 .how-works h2 {
   font-size: 40px;
@@ -368,6 +374,7 @@ body {
 .testimonials {
   padding: 80px 0;
   background: white;
+  overflow: hidden;
 }
 .testimonials h2 {
   font-size: 40px;
@@ -624,6 +631,13 @@ body {
   }
   .how-grid {
     grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .how-card {
+    max-width: 580px;
+  }
+  .how-card.adquirentes {
+    display: none;
   }
   .products {
     padding: 60px 0;
@@ -656,6 +670,13 @@ body {
   }
   .testimonials-grid {
     grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .testimonial-card {
+    max-width: 580px;
+  }
+  .testimonial-card.adquirente {
+    display: none;
   }
   .footer .footer-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -702,6 +723,12 @@ body {
 @media (max-width: 768px) {
   .container {
     padding: 0 18px;
+  }
+  .how-card {
+    max-width: 100%;
+  }
+  .testimonial-card {
+    max-width: 100%;
   }
   .header .nav {
     display: none;
@@ -915,6 +942,12 @@ body {
 @media (max-width: 480px) {
   .container {
     padding: 0 16px;
+  }
+  .how-card {
+    max-width: 100%;
+  }
+  .testimonial-card {
+    max-width: 100%;
   }
   .header {
     padding: 10px 0;
