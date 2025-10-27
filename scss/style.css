@@ -191,12 +191,13 @@ body {
   margin-bottom: 60px;
 }
 .how-works .how-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 32px;
 }
 .how-works .how-card {
   background: #f3f5f8;
+  flex: 1;
   padding: 32px;
   border-radius: 12px;
   border-left: 4px solid transparent;
@@ -390,12 +391,13 @@ body {
   margin-bottom: 48px;
 }
 .testimonials .testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 32px;
 }
 .testimonials .testimonial-card {
   background: #f3f5f8;
+  flex: 1;
   padding: 32px;
   border-radius: 12px;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -629,16 +631,6 @@ body {
   .hero .hero-left .hero-buttons {
     justify-content: center;
   }
-  .how-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .how-card {
-    max-width: 580px;
-  }
-  .how-card.adquirentes {
-    display: none;
-  }
   .products {
     padding: 60px 0;
   }
@@ -667,16 +659,6 @@ body {
   .products .product-card .btn-product {
     width: 60%;
     font-size: 13px;
-  }
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .testimonial-card {
-    max-width: 580px;
-  }
-  .testimonial-card.adquirente {
-    display: none;
   }
   .footer .footer-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -723,12 +705,6 @@ body {
 @media (max-width: 768px) {
   .container {
     padding: 0 18px;
-  }
-  .how-card {
-    max-width: 100%;
-  }
-  .testimonial-card {
-    max-width: 100%;
   }
   .header .nav {
     display: none;
@@ -854,10 +830,6 @@ body {
   .testimonials {
     padding: 60px 0;
   }
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   .testimonial-card {
     padding: 24px;
   }
@@ -942,12 +914,6 @@ body {
 @media (max-width: 480px) {
   .container {
     padding: 0 16px;
-  }
-  .how-card {
-    max-width: 100%;
-  }
-  .testimonial-card {
-    max-width: 100%;
   }
   .header {
     padding: 10px 0;
@@ -1133,5 +1099,19 @@ body {
   }
   .footer-bottom {
     padding: 16px 0;
+  }
+}
+@media (min-width: 768px) {
+  .how-grid {
+    flex-direction: row;
+  }
+  .testimonials-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1024px) {
+  .testimonials-grid {
+    flex-wrap: nowrap;
   }
 }/*# sourceMappingURL=style.css.map */

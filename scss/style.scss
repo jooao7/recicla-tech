@@ -205,13 +205,14 @@ body {
   }
 
   .how-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 32px;
   }
 
   .how-card {
     background: $fundo-caixas;
+    flex: 1;
     padding: 32px;
     border-radius: 12px;
     border-left: 4px solid transparent;
@@ -426,13 +427,14 @@ body {
   }
 
   .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 32px;
   }
 
   .testimonial-card {
     background: $fundo-caixas;
+    flex: 1;
     padding: 32px;
     border-radius: 12px;
     transition: transform 0.3s, box-shadow 0.3s;
@@ -690,7 +692,7 @@ body {
 // 11. MEDIA QUERIES (Usando Mixins para simplificar)
 
 @include tablet {
-  // <= 992px
+  // <= 1024px
   .container {
     padding: 0 20px;
   }
@@ -704,20 +706,6 @@ body {
   .hero .hero-left .hero-buttons {
     justify-content: center;
   }
-
-  .how-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .how-card {
-    max-width: 580px;
-  }
-
-  .how-card.adquirentes {
-    display: none;
-  }
-
   .products {
     padding: 60px 0;
 
@@ -755,20 +743,6 @@ body {
       }
     }
   }
-
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .testimonial-card {
-    max-width: 580px;
-  }
-
-  .testimonial-card.adquirente {
-    display: none;
-  }
-
   .footer .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -823,18 +797,10 @@ body {
 }
 
 @include mobile-lg {
-  // <= 640px
+  // <= 768px
   .container {
     padding: 0 18px;
   }
-
-  .how-card {
-    max-width: 100%;
-  }
-  .testimonial-card {
-    max-width: 100%;
-  }
-
   .header .nav {
     display: none;
   }
@@ -992,12 +958,6 @@ body {
   .testimonials {
     padding: 60px 0;
   }
-
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
   .testimonial-card {
     padding: 24px;
 
@@ -1108,14 +1068,6 @@ body {
   .container {
     padding: 0 16px;
   }
-
-  .how-card {
-    max-width: 100%;
-  }
-  .testimonial-card {
-    max-width: 100%;
-  }
-
   .header {
     padding: 10px 0;
   }
@@ -1359,5 +1311,24 @@ body {
 
   .footer-bottom {
     padding: 16px 0;
+  }
+}
+
+// --- NOVAS REGRAS MOBILE-FIRST ---
+
+// A partir de 768px (referenciando seu $breakpoint-mobile-lg)
+@media (min-width: $breakpoint-mobile-lg) {
+  .how-grid {
+    flex-direction: row;
+  }
+
+  .testimonials-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: $breakpoint-tablet) {
+  .testimonials-grid {
+    flex-wrap: nowrap;
   }
 }
